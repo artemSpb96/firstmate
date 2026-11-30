@@ -1,0 +1,60 @@
+fm-lab-plainchild-99574-32003 detached_server_daemon=false
+fm-lab-ensured-99585-9230 detached_server_daemon=true
+===== platform=linux, server A (fm-lab-plainchild-99574-32003: plain child) - herdr lines and exit =====
+check herdr=ok: /tmp/fmdoc.nHt3pJ/shim/herdr
+check herdr-detached=note: session fm-remote's server does not lead its own session (detached_server_daemon=false), so herdr machine add refuses this host as a saved SSH machine; second-mate readiness is unaffected
+check herdr-server=human: session fm-remote is running but its Firstmate code-root owner cannot be proven; leaving the legacy service untouched
+action: herdr-detached: only to save this host in herdr, replace the server by live handoff, which keeps every pane but briefly interrupts herdr clients and is experimental in herdr, never by a stop: touch '~/.config/herdr/sessions/fm-lab-plainchild-99574-32003/firstmate-server-replacing' && herdr --session fm-remote server live-handoff; rm -f '~/.config/herdr/sessions/fm-lab-plainchild-99574-32003/firstmate-server-replacing'
+action: herdr-server: identify the code root that owns this Herdr service before attempting a repair
+exit=1
+===== platform=linux, server B (fm-lab-ensured-99585-9230: Firstmate server_ensure) - herdr lines and exit =====
+check herdr=ok: /tmp/fmdoc.nHt3pJ/shim/herdr
+check herdr-server=human: session fm-remote is running but its Firstmate code-root owner cannot be proven; leaving the legacy service untouched
+action: herdr-server: identify the code root that owns this Herdr service before attempting a repair
+exit=1
+----- diff A vs B (full doctor output; only the note may differ) -----
+23d22
+< check herdr-detached=note: session fm-remote's server does not lead its own session (detached_server_daemon=false), so herdr machine add refuses this host as a saved SSH machine; second-mate readiness is unaffected
+28d26
+< action: herdr-detached: only to save this host in herdr, replace the server by live handoff, which keeps every pane but briefly interrupts herdr clients and is experimental in herdr, never by a stop: touch '~/.config/herdr/sessions/<lab>/firstmate-server-replacing' && herdr --session fm-remote server live-handoff; rm -f '~/.config/herdr/sessions/<lab>/firstmate-server-replacing'
+gaps A: 3  gaps B: 3
+===== platform=darwin, server A (fm-lab-plainchild-99574-32003: plain child) - herdr lines and exit =====
+check herdr=ok: /tmp/fmdoc.nHt3pJ/shim/herdr
+check herdr-detached=note: session fm-remote's server does not lead its own session (detached_server_daemon=false), so herdr machine add refuses this host as a saved SSH machine; second-mate readiness is unaffected
+check herdr-server=human: session fm-remote is running but its Firstmate code-root owner cannot be proven; leaving the legacy service untouched
+action: herdr-detached: none for second mates; launchd keeps the Aqua launch agent's server in its own session, and a live handoff would move the server out of that job, so Firstmate offers no repair here
+action: herdr-server: identify the code root that owns this Herdr service before attempting a repair
+exit=1
+===== platform=darwin, server B (fm-lab-ensured-99585-9230: Firstmate server_ensure) - herdr lines and exit =====
+check herdr=ok: /tmp/fmdoc.nHt3pJ/shim/herdr
+check herdr-server=human: session fm-remote is running but its Firstmate code-root owner cannot be proven; leaving the legacy service untouched
+action: herdr-server: identify the code root that owns this Herdr service before attempting a repair
+exit=1
+----- diff A vs B (full doctor output; only the note may differ) -----
+23d22
+< check herdr-detached=note: session fm-remote's server does not lead its own session (detached_server_daemon=false), so herdr machine add refuses this host as a saved SSH machine; second-mate readiness is unaffected
+31d29
+< action: herdr-detached: none for second mates; launchd keeps the Aqua launch agent's server in its own session, and a live handoff would move the server out of that job, so Firstmate offers no repair here
+gaps A: 6  gaps B: 6
+===== S5 input: server A, linux, tasks-axi/treehouse absent from PATH =====
+required git=/usr/bin/git
+required jq=/usr/bin/jq
+required herdr=/tmp/fmdoc.nHt3pJ/shim/herdr
+required tasks-axi=MISSING
+required treehouse=MISSING
+required harness=MISSING
+check remote-job-worker=fixable: the Linux remote job worker is not running
+check remote-job-probe=fixable: the remote job worker has not reported a fresh probe
+check herdr-detached=note: session fm-remote's server does not lead its own session (detached_server_daemon=false), so herdr machine add refuses this host as a saved SSH machine; second-mate readiness is unaffected
+check herdr-server=human: session fm-remote is running but its Firstmate code-root owner cannot be proven; leaving the legacy service untouched
+action: remote-job-worker: rerun this command with --fix to start it
+action: remote-job-probe: rerun this command with --fix to restart the worker, then rerun through fm-on.sh
+action: herdr-detached: only to save this host in herdr, replace the server by live handoff, which keeps every pane but briefly interrupts herdr clients and is experimental in herdr, never by a stop: touch '~/.config/herdr/sessions/fm-lab-plainchild-99574-32003/firstmate-server-replacing' && herdr --session fm-remote server live-handoff; rm -f '~/.config/herdr/sessions/fm-lab-plainchild-99574-32003/firstmate-server-replacing'
+action: herdr-server: identify the code root that owns this Herdr service before attempting a repair
+error: required tools do not resolve on the remote runtime PATH: tasks-axi treehouse harness
+error: this host is not ready for a remote second mate; unresolved: remote-job-worker remote-job-probe herdr-server
+exit=1
+teardown: fm-lab-plainchild-99574-32003 removed, fleet tripwire intact
+teardown: fm-lab-ensured-99585-9230 removed, fleet tripwire intact
+shim refusals (must be only non-read-only calls, if any):
+  none

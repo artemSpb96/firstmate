@@ -1,0 +1,6 @@
+lab session: fm-lab-s2fork-92529-8833
+control: bare POSIX::setsid from a group leader -> group leader; setsid ok
+fm_backend_herdr_session_leader (foreground, group leader) returned rc=0 after 0s while the server keeps running
+herdr status: {"running":true,"detached_server_daemon":true}
+server pid=92570 pgid=92570 sid=92570 leads_own_session=True
+teardown: fm-lab-s2fork-92529-8833 removed, fleet tripwire intact

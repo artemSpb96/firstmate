@@ -1,0 +1,9 @@
+lab session: fm-lab-s2-87299-12749
+caller: job control ON (background launcher is its own process-group leader)
+caller pid=87297 pgid=87296 sid(getsid)=87296
+fm_backend_herdr_server_ensure rc=0
+herdr status: {"running":true,"capabilities":{"live_handoff":true,"detached_server_daemon":true,"endpoint_protocol_generation":1,"surface_interest":true,"health_check":true,"ssh_agent_registration":true}}
+server pid=87356 pgid=87356 sid=87356 leads_own_session=True
+  PID  PPID  PGID COMMAND
+87356 87353 87356 herdr server --session fm-lab-s2-87299-12749
+teardown: fm-lab-s2-87299-12749 removed, fleet tripwire intact
