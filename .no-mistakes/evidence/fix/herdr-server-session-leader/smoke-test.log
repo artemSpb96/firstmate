@@ -1,5 +1,5 @@
 ok - real herdr: version_check accepts the installed binary's protocol
-ok - real herdr: container_ensure starts the isolated session's server, creates the firstmate workspace (fm-lab-backend-smoke-41019:w1), and reports its seeded default tab id (w1:t1)
+ok - real herdr: container_ensure starts the isolated session's server, creates the firstmate workspace (fm-lab-backend-smoke-79709:w1), and reports its seeded default tab id (w1:t1)
 ok - real herdr: the server Firstmate started reports detached_server_daemon=true, so saved SSH machines accept it
 ok - real herdr: session status normalizes running and compatible
 ok - real herdr: container_ensure is idempotent (reuses/adopts the existing firstmate workspace, reports no seeded default tab on adoption)

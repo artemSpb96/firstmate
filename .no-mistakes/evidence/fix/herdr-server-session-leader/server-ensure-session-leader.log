@@ -1,0 +1,20 @@
+lab session: fm-lab-ensure-93521-21500
+== 1. fm_backend_herdr_server_ensure from a plain script (no setsid(1) on macOS -> perl POSIX::setsid) ==
+setsid absent on this host
+  ensure_rc=0
+  status: {"running":true,"detached_server_daemon":true}
+  server pid=93572 sid=93572 pgid=93572 session_leader=True
+== 2. guarded stop, then ensure from a job-control shell (set -m: launcher leads its own process group) ==
+  stop_rc=0 running=false
+  ensure_rc=0
+  status: {"running":true,"detached_server_daemon":true}
+  server pid=93747 sid=93747 pgid=93747 session_leader=True
+== 3. session_leader helper as a backgrounded job-control process-group leader ==
+  child pid=93951 sid=93951 session_leader=True
+  helper_rc=0
+   contrast: bare POSIX::setsid as a group leader without the fork:
+  ok
+  bare_rc=0
+== teardown ==
+  teardown_rc=0
+exit=0

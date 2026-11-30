@@ -1,0 +1,12 @@
+# action command printed by doctor:
+(set -C; : > '~/.config/herdr/sessions/fm-lab-doc-86679-2100/firstmate-server-replacing') && { herdr --session fm-remote server live-handoff; rm -f '~/.config/herdr/sessions/fm-lab-doc-86679-2100/firstmate-server-replacing'; }
+# pre-existing marker (another replacement in progress):
+-rw-r--r--@ ~/.config/herdr/sessions/fm-lab-doc-86679-2100/firstmate-server-replacing
+# server before: detached=false
+# server pid before: 86757 
+# running action (herdr shim maps fm-remote -> fm-lab-doc-86679-2100):
+bash: ~/.config/herdr/sessions/fm-lab-doc-86679-2100/firstmate-server-replacing: cannot overwrite existing file
+action_exit=1
+# marker after: other-replacement-in-progress
+# server after: detached=false running=true
+# server pid after: 86757 
