@@ -1,0 +1,18 @@
+# new code, lab fm-lab-capfix-10141-244 pane w2:p1, viewport_rows=22
+## fm_backend_capture herdr fm-lab-capfix-10141-244:w2:p1 5
+
+────────────────────────────────────────────────────────────────────────────────────────────
+❯
+────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ auto mode on (shift+tab to cycle)[rc=0]
+## herdr calls issued:
+status --json
+pane read w2:p1 --source visible
+## fm_backend_capture herdr fm-lab-capfix-10141-244:w2:p1 200 -> rc=0, 22 lines (viewport_rows=22); first line:      hist-line-139
+## herdr calls issued:
+status --json
+pane read w2:p1 --source visible
+## Claude still at bottom after both reads:
+2
+## missing pane: fm_backend_capture herdr fm-lab-capfix-10141-244:w2:p99 10
+rc=1 output=[]
